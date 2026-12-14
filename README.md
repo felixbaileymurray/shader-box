@@ -14,19 +14,19 @@ Raspberry Pi Zero generative shader box with MIDI control. One small C program d
 
 ## First setup (headless, from a Mac)
 
-1. In Raspberry Pi Imager, pick **Raspberry Pi OS Lite (32-bit)**. In the customisation settings, set hostname `shaderbox`, a username and password, and enable SSH.
-2. After flashing, open the `bootfs` volume on the Mac:
-   - append `dtoverlay=dwc2` on its own line at the end of `config.txt`
-   - in `cmdline.txt` (one line), add ` modules-load=dwc2,g_ether` straight after `rootwait`
-3. Put the card in the Pi. Connect the Pi's **USB** port (not PWR) to the Mac. Wait about 90 seconds on first boot.
-4. `ssh <user>@shaderbox.local`. If it doesn't resolve, check System Settings > Network for a new "RNDIS/Ethernet Gadget" interface.
+Official Imager hides **Enable USB Gadget Mode** for the Pi Zero, so open the manifest in this repo instead. It lists the same official Raspberry Pi OS Lite (32-bit) image with gadget mode switched on for the Zero.
+
+1. Double-click `imager/shader-box.rpi-imager-manifest` to open it in Raspberry Pi Imager 2.x (or **App Options > Content Repository > Edit > Use custom file**, then **Apply & Restart**).
+2. Pick **Raspberry Pi Zero** and **Raspberry Pi OS Lite (32-bit)**. In customisation, set hostname `shaderbox`, a username and password, enable SSH, and on the **Interfaces & Features** page turn on **Enable USB Gadget Mode**. Don't hand-edit `config.txt` or `cmdline.txt`.
+3. Put the card in the Pi. Connect the Pi's **USB** port (the one nearest the HDMI port, not PWR) to the Mac with a data cable. First boot takes a few minutes on a Zero and reboots once to switch gadget mode on.
+4. `ssh <user>@shaderbox.local`, or `ssh <user>@10.12.194.1` if `.local` doesn't resolve. If `system_profiler SPUSBDataType` on the Mac shows no new device at all, the cable is charge-only or it's in the PWR port.
 5. Copy this repo across and run the setup script:
    ```sh
    scp -r shader-box <user>@shaderbox.local:
    ssh <user>@shaderbox.local
    cd shader-box && sudo sh setup.sh --host-usb && sudo reboot
    ```
-   `--host-usb` switches the USB port to host mode for the MIDI hub. From then on, reach the Pi through the hub's network dongle. To go back to Mac-cable mode, undo step 2's `cmdline.txt` edit on the SD card.
+   `--host-usb` switches the USB port to host mode for the MIDI hub. From then on, reach the Pi through the hub's network dongle. To go back to Mac-cable mode, run `sudo rpi-usb-gadget on` over the hub's network, then reboot.
 
 `setup.sh` runs `apt-get`, so the Pi needs internet for that step. Either share your Mac's connection to the gadget interface (System Settings > General > Sharing > Internet Sharing), or run setup after the hub and network dongle are in.
 
