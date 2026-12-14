@@ -1,0 +1,12 @@
+[Unit]
+Description=shaderbox MIDI shader player
+After=sound.target systemd-udev-settle.service
+
+[Service]
+ExecStart=/opt/shaderbox/shaderbox -v
+Restart=always
+RestartSec=2
+Nice=-5
+
+[Install]
+WantedBy=multi-user.target
