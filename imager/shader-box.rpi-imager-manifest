@@ -1,0 +1,30 @@
+{
+  "imager": {
+    "devices": [
+      {
+        "name": "Raspberry Pi Zero",
+        "tags": ["pi1-32bit"],
+        "default": true,
+        "icon": "https://downloads.raspberrypi.com/imager/icons/RPi_Zero.png",
+        "description": "Raspberry Pi Zero, Zero W, and Zero WH (USB gadget mode enabled)",
+        "matching_type": "inclusive",
+        "capabilities": ["usb_otg"]
+      }
+    ]
+  },
+  "os_list": [
+    {
+      "name": "Raspberry Pi OS Lite (32-bit)",
+      "description": "A port of Debian Trixie with no desktop environment",
+      "icon": "https://downloads.raspberrypi.com/raspios_armhf/Raspberry_Pi_OS_(32-bit).png",
+      "url": "https://downloads.raspberrypi.com/raspios_lite_armhf/images/raspios_lite_armhf-2026-12-10/2026-12-10-raspios-trixie-armhf-lite.img.xz",
+      "extract_size": 2818572288,
+      "extract_sha256": "eefef724da0777656a0194eef1917b3e59733e3686178fdcb5b3066c40f3d6d1",
+      "image_download_size": 560582108,
+      "release_date": "2026-12-10",
+      "init_format": "cloudinit-rpi",
+      "devices": ["pi1-32bit"],
+      "capabilities": ["rpi_connect", "usb_otg"]
+    }
+  ]
+}

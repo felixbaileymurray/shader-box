@@ -22,8 +22,12 @@ done
 
 if [ "$1" = "--host-usb" ]; then
   # switch the USB port from Mac-cable (gadget) mode to host mode for the MIDI hub
+  # turn off rpi-usb-gadget without dropping this SSH session; takes effect on reboot
+  systemctl disable rpi-usb-gadget-ics.service rpi-usb-gadget.service 2>/dev/null || true
+  rm -f /etc/modules-load.d/usb-gadget.conf
   sed -i 's/ modules-load=dwc2,g_ether//' $BOOT/cmdline.txt
-  sed -i 's/^dtoverlay=dwc2.*/dtoverlay=dwc2,dr_mode=host/' $BOOT/config.txt
+  sed -i '/^dtoverlay=dwc2/d' $BOOT/config.txt
+  printf '\n[all]\ndtoverlay=dwc2,dr_mode=host\n' >> $BOOT/config.txt
   echo "USB set to host mode. Reboot, then connect via the hub's network dongle."
 fi
 echo "Done. Reboot to start shaderbox: sudo reboot"
